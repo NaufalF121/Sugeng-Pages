@@ -71,11 +71,11 @@ const socials = [
           Let's <span class="text-emerald-signal">Connect</span>!
         </h1>
         <p class="text-sm text-ink-muted mt-1">
-          Find me across platforms or drop an email directly at <span class="font-mono text-ink">blueshoko@gmail.com</span>.
+          Find me across platforms or drop an email directly at <span class="font-mono text-ink">naufalfarras.dev@gmail.com</span>.
         </p>
       </div>
       <a
-        href="mailto:blueshoko@gmail.com"
+        href="mailto:naufalfarras.dev@gmail.com"
         class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-signal text-obsidian font-semibold text-sm hover:brightness-110 transition-all shrink-0"
       >
         <Icon name="mdi:email-outline" size="18" />

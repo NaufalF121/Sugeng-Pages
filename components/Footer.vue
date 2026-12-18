@@ -24,7 +24,7 @@
           <Icon name="mdi:linkedin" size="20" />
         </NuxtLink>
         <a
-          href="mailto:blueshoko@gmail.com"
+          href="mailto:naufalfarras.dev@gmail.com"
           aria-label="Email"
           class="hover:text-emerald-signal transition-colors"
         >

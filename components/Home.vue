@@ -133,7 +133,7 @@ onBeforeUnmount(() => {
 
         <div class="hero-stagger flex flex-wrap items-center gap-4 pt-2">
           <a
-            href="mailto:blueshoko@gmail.com"
+            href="mailto:naufalfarras.dev@gmail.com"
             class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-signal text-obsidian font-semibold text-sm hover:brightness-110 transition-all shadow-[0_0_24px_rgba(16,185,129,0.25)]"
           >
             <Icon name="mdi:email-fast-outline" size="18" />
