@@ -1,55 +1,100 @@
 <template>
-    <main class="w-full min-h-screen h-auto flex flex-col items-center">
-        <h1 class="text-4xl font-bold text-center mb-5">Personal blog</h1>
-        <IconField class="w-2/3 mr-1 rounded-md h-auto bg-white my-10">
-            <InputIcon icon="pi pi-search" class="h-full" />
-            <InputText placeholder=" Search" class="h-full w-full ml-2" v-model="search" />
-        </IconField>
-        <div class="w-full h-auto rounded-md flex flex-col items-center" v-if="search != ''">
-            <p class="text-gray-500 text-center">
-                Search results: {{ results.length }}
-            </p>
-            <div v-if="results.length === 0" class="text-center text-gray-500">
-                No results found
-            </div>
-            <div class="grid grid-cols-1 w-2/3 gap-4">
-                <div v-for="result in results" :key="result.id" class="bg-white hover:shadow-md p-4 w-full rounded-md flex flex-col-reverse lg:flex-row">
-                    <ContentDoc :path="result.id" v-slot="{ doc }">
-                        <div class="mt-5 lg:mt-0 lg:mr-5 gap-2 lg:w-2/3 w-full">
-                            <h2 class="text-xl font-bold">{{ doc.title }}</h2>
-                            <p class="text-gray-500 line-clamp-3 lg:line-clamp-5 text-justify">{{ doc.description }}</p>
-                            <p class="text-gray-500">{{ doc.date }}</p>
-                            <NuxtLink :to="`/blog/${doc.slug}`" class="text-blue-500">Read more</NuxtLink>
-                        </div>
-                        <NuxtImg :src="doc.thumb" :alt="doc.title" class="object-cover rounded-md lg:w-1/3 h-48" />
-                    </ContentDoc>
+  <section class="w-full max-w-5xl mx-auto px-6 pt-12 pb-20 min-h-[80vh]">
+    <div class="mb-10">
+      <p class="text-xs font-mono uppercase tracking-widest text-cyan-glow">Writing</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mt-1">Personal Blog</h1>
+      <p class="text-sm sm:text-base text-ink-muted mt-2">
+        Notes on programming, problem solving, and things I find interesting.
+      </p>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="mb-10">
+      <IconField class="w-full rounded-xl bg-surface border border-border-subtle px-4 py-2.5 flex items-center gap-3 focus-within:border-emerald-signal/60 transition-colors">
+        <InputIcon icon="pi pi-search" class="text-ink-dim" />
+        <InputText
+          placeholder="Search articles..."
+          class="w-full bg-transparent text-ink placeholder:text-ink-dim focus:outline-none text-sm font-mono"
+          v-model="search"
+        />
+      </IconField>
+    </div>
+
+    <!-- Search Results -->
+    <div v-if="search != ''" class="space-y-6">
+      <p class="text-xs font-mono text-ink-dim">
+        Found {{ results.length }} {{ results.length === 1 ? 'result' : 'results' }}
+      </p>
+      <div v-if="results.length === 0" class="rounded-2xl bg-surface border border-border-subtle p-10 text-center text-ink-muted font-mono text-sm">
+        No articles matched "{{ search }}".
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div
+          v-for="result in results"
+          :key="result.id"
+          class="group rounded-2xl bg-surface border border-border-subtle overflow-hidden hover:border-emerald-signal/50 transition-all"
+        >
+          <ContentDoc :path="result.id" v-slot="{ doc }">
+            <NuxtLink :to="`/blog/${doc.slug}`" class="flex flex-col h-full">
+              <div class="h-48 w-full overflow-hidden bg-surface-elevated">
+                <NuxtImg :src="doc.thumb" :alt="doc.title" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                <div>
+                  <p class="text-xs font-mono text-ink-dim mb-1.5">{{ doc.date }}</p>
+                  <h2 class="text-lg font-bold text-ink group-hover:text-emerald-signal transition-colors line-clamp-2">{{ doc.title }}</h2>
+                  <p class="text-sm text-ink-muted line-clamp-3 mt-2">{{ doc.description }}</p>
                 </div>
-            </div>
+                <span class="inline-flex items-center gap-1 text-xs font-mono text-emerald-signal mt-2">
+                  <span>Read article</span>
+                  <Icon name="mdi:arrow-right" size="14" />
+                </span>
+              </div>
+            </NuxtLink>
+          </ContentDoc>
         </div>
-        <ContentList path="/blog" v-slot="{ list }" v-else>
-            <div class="grid grid-cols-1 w-2/3 gap-4">
-                <div v-for="blog in list" :key="blog._path" class="bg-white hover:shadow-md p-4 w-full rounded-md flex lg:flex-row flex-col-reverse">
-                    <div class="mt-5 lg:mt-0 lg:mr-5 gap-2 lg:w-2/3 w-full">
-                        <h2 class="text-xl font-bold line-clamp-3 lg:line-clamp-5">{{ blog.title }}</h2>
-                        <p class="text-gray-500 line-clamp-3 lg:line-clamp-5 text-justify h-32">{{ blog.description }}</p>
-                        <p class="text-gray-500">{{ blog.date }}</p>
-                        <NuxtLink :to="`/blog/${blog.slug}`" class="text-blue-500">Read more</NuxtLink>
-                    </div>
-                    <NuxtImg :src="blog.thumb" :alt="blog.title" class="object-cover rounded-md lg:w-1/3 h-48" />
-                </div>
+      </div>
+    </div>
+
+    <!-- All Blog Posts -->
+    <ContentList path="/blog" v-slot="{ list }" v-else>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <NuxtLink
+          v-for="blog in list"
+          :key="blog._path"
+          :to="`/blog/${blog.slug}`"
+          class="group rounded-2xl bg-surface border border-border-subtle overflow-hidden flex flex-col hover:border-emerald-signal/50 transition-all hover:-translate-y-1"
+        >
+          <div class="h-48 w-full overflow-hidden bg-surface-elevated">
+            <NuxtImg :src="blog.thumb" :alt="blog.title" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <p class="text-xs font-mono text-ink-dim mb-1.5">{{ blog.date }}</p>
+              <h2 class="text-lg font-bold text-ink group-hover:text-emerald-signal transition-colors line-clamp-2">
+                {{ blog.title }}
+              </h2>
+              <p class="text-sm text-ink-muted line-clamp-3 mt-2 leading-relaxed">
+                {{ blog.description }}
+              </p>
             </div>
-        </ContentList>
-    </main>
+            <span class="inline-flex items-center gap-1 text-xs font-mono text-emerald-signal mt-2">
+              <span>Read article</span>
+              <Icon name="mdi:arrow-right" size="14" />
+            </span>
+          </div>
+        </NuxtLink>
+      </div>
+    </ContentList>
+  </section>
 </template>
 
 <script lang="ts" setup>
-
 import "primeicons/primeicons.css";
 import IconField from "primevue/iconfield";
 import InputIcon from "primevue/inputicon";
 import InputText from "primevue/inputtext";
 
-const search  = ref('')
-
-const results = await searchContent(search)
+const search = ref('');
+const results = await searchContent(search);
 </script>

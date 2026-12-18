@@ -5,15 +5,23 @@ export default {
   content: [],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
       colors: {
-      // Configure your color palette here
-      'nijika': '#E6D47B',
-      'yamada': '#4061A0',
-      'hitori': '#EEB8C4',
-      'ikuyo': '#D0574E',
-      'yamada-light': '#42cafc',
-    }
-  },
+        'obsidian': '#09090B',
+        'surface': '#111114',
+        'surface-elevated': '#18181B',
+        'border-subtle': '#27272A',
+        'ink': '#FAFAFA',
+        'ink-muted': '#A1A1AA',
+        'ink-dim': '#71717A',
+        'emerald-signal': '#10B981',
+        'cyan-glow': '#38BDF8',
+        'violet-glow': '#A855F7',
+      },
+    },
     
   },
   plugins: [],

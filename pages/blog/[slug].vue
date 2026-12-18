@@ -1,37 +1,39 @@
 <script lang="ts" setup>
-
-
 const { slug } = useRoute().params;
 </script>
 
 <template>
-  <article class="bg-inherit rounded-2xl min-h-dvh w-full flex justify-center mb-20 mt-10">
-    <div class="w-full flex flex-col items-center">
-      <ContentDoc :path="`/blog/${slug}`" v-slot="{ doc }" class="flex flex-col items-center w-full">
-       
-        <div class="flex flex-col items-center w-full">
-          <div class="text-center p-5">
-            <h1 class="text-3xl font-bold lg:w-2/3 mx-auto font-mono">{{ doc.title }}</h1>
-            <p class="text-gray-500 text-sm mt-2">{{ doc.date }}</p>
-          </div>
-          <NuxtImg
-            v-if="doc.thumb"
-            :src="doc.thumb"
-            :placeholder="[128, 128, 10, 5]"
-            :alt="doc.title"
-            width="800"
-            height="450"
-            class="object-cover"
-          />
-        </div>
-     
-        <div class="w-full flex justify-center mt-5">
-          <ContentRenderer :value="doc" class="w-2/3 text-justify"/>
-        </div>
-      </ContentDoc>
-    </div>
+  <article class="w-full max-w-3xl mx-auto px-6 pt-10 pb-20 min-h-dvh">
+    <NuxtLink
+      to="/blog"
+      class="inline-flex items-center gap-1.5 text-xs font-mono text-ink-muted hover:text-emerald-signal transition-colors mb-8"
+    >
+      <Icon name="mdi:arrow-left" size="16" />
+      <span>Back to all articles</span>
+    </NuxtLink>
+
+    <ContentDoc :path="`/blog/${slug}`" v-slot="{ doc }">
+      <header class="mb-8">
+        <p class="text-xs font-mono text-emerald-signal mb-2">{{ doc.date }}</p>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-ink leading-tight font-mono">
+          {{ doc.title }}
+        </h1>
+      </header>
+
+      <div v-if="doc.thumb" class="rounded-2xl overflow-hidden border border-border-subtle mb-10 bg-surface">
+        <NuxtImg
+          :src="doc.thumb"
+          :placeholder="[128, 128, 10, 5]"
+          :alt="doc.title"
+          width="800"
+          height="450"
+          class="w-full max-h-[420px] object-cover"
+        />
+      </div>
+
+      <div class="rounded-2xl bg-surface/60 border border-border-subtle p-6 sm:p-8 text-ink-muted leading-relaxed">
+        <ContentRenderer :value="doc" class="space-y-4 text-justify" />
+      </div>
+    </ContentDoc>
   </article>
-
-
 </template>
-
